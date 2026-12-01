@@ -1,0 +1,214 @@
+[gd_scene load_steps=10 format=3 uid="uid://boo2lwq36t22v"]
+
+[ext_resource type="Texture2D" uid="uid://su8rjkdx3drw" path="res://assets/images/background.png" id="1_w5pyr"]
+[ext_resource type="Script" uid="uid://cyro7j1doe5o" path="res://levels/settings/settings.gd" id="2_script"]
+[ext_resource type="LabelSettings" uid="uid://dim61bnpcpfke" path="res://levels/settings/settings.tres" id="3_pand3"]
+[ext_resource type="Texture2D" uid="uid://bujl28bxxy6rg" path="res://assets/images/slider.png" id="3_slider"]
+[ext_resource type="Texture2D" uid="uid://b04t3bns4rycm" path="res://assets/images/slider_cursor.png" id="4_cursor"]
+[ext_resource type="Texture2D" uid="uid://ctnsiuydfnygw" path="res://assets/images/back_button.png" id="6_uaxco"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wsygg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pand3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uaxco"]
+
+[node name="Settings" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_script")
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("1_w5pyr")
+expand_mode = 1
+
+[node name="Control" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="FlexContainer" type="VBoxContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -200.0
+offset_right = 300.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="Control/FlexContainer"]
+layout_mode = 2
+text = "Settings"
+label_settings = ExtResource("3_pand3")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacer1" type="Control" parent="Control/FlexContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="MasterVolume" type="HBoxContainer" parent="Control/FlexContainer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Control/FlexContainer/MasterVolume"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Master:"
+label_settings = ExtResource("3_pand3")
+vertical_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="Control/FlexContainer/MasterVolume"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_icons/grabber = ExtResource("4_cursor")
+theme_override_icons/grabber_highlight = ExtResource("4_cursor")
+theme_override_styles/slider = SubResource("StyleBoxEmpty_wsygg")
+value = 100.0
+tick_count = 11
+ticks_on_borders = true
+
+[node name="TextureRect" type="TextureRect" parent="Control/FlexContainer/MasterVolume/HSlider"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 9.0
+offset_right = -9.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_slider")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Control/FlexContainer/MasterVolume"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "100%"
+label_settings = ExtResource("3_pand3")
+vertical_alignment = 1
+
+[node name="Spacer2" type="Control" parent="Control/FlexContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="EffectsVolume" type="HBoxContainer" parent="Control/FlexContainer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Control/FlexContainer/EffectsVolume"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Effects:"
+label_settings = ExtResource("3_pand3")
+vertical_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="Control/FlexContainer/EffectsVolume"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_icons/grabber = ExtResource("4_cursor")
+theme_override_icons/grabber_highlight = ExtResource("4_cursor")
+theme_override_styles/slider = SubResource("StyleBoxEmpty_pand3")
+value = 100.0
+tick_count = 11
+ticks_on_borders = true
+
+[node name="TextureRect" type="TextureRect" parent="Control/FlexContainer/EffectsVolume/HSlider"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 9.0
+offset_right = -9.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_slider")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Control/FlexContainer/EffectsVolume"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "100%"
+label_settings = ExtResource("3_pand3")
+vertical_alignment = 1
+
+[node name="Spacer3" type="Control" parent="Control/FlexContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="MusicVolume" type="HBoxContainer" parent="Control/FlexContainer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Control/FlexContainer/MusicVolume"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Music:"
+label_settings = ExtResource("3_pand3")
+vertical_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="Control/FlexContainer/MusicVolume"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_icons/grabber = ExtResource("4_cursor")
+theme_override_icons/grabber_highlight = ExtResource("4_cursor")
+theme_override_styles/slider = SubResource("StyleBoxEmpty_uaxco")
+value = 100.0
+tick_count = 11
+ticks_on_borders = true
+
+[node name="TextureRect" type="TextureRect" parent="Control/FlexContainer/MusicVolume/HSlider"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 9.0
+offset_right = -9.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_slider")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Control/FlexContainer/MusicVolume"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "100%"
+label_settings = ExtResource("3_pand3")
+vertical_alignment = 1
+
+[node name="Spacer4" type="Control" parent="Control/FlexContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="CharacterButton" type="TextureButton" parent="Control/FlexContainer"]
+custom_minimum_size = Vector2(245.67, 100)
+layout_mode = 2
+texture_normal = ExtResource("6_uaxco")
+ignore_texture_size = true
+stretch_mode = 5
+metadata/flex_metas = {
+&"basis": 250.0,
+&"grow": 0.0
+}
+
+[connection signal="pressed" from="Control/FlexContainer/CharacterButton" to="." method="_on_character_button_pressed"]

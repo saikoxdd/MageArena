@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://dyx74x66hbkod"]
+
+[ext_resource type="PackedScene" uid="uid://pbv8mgxid4yo" path="res://addons/kaykit_dungeon_remastered/Assets/gltf/torch_mounted.gltf.glb" id="1_lu5ew"]
+
+[node name="TorchMounted" type="Node3D"]
+
+[node name="torch_mounted_gltf" parent="." instance=ExtResource("1_lu5ew")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.4)
+light_color = Color(0.99215686, 0.45490196, 0.12941177, 1)
+light_energy = 2.0
+omni_range = 20.0

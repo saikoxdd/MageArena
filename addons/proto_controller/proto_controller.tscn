@@ -1,0 +1,78 @@
+[gd_scene load_steps=11 format=3 uid="uid://b7h0rinlqk8rw"]
+
+[ext_resource type="Script" uid="uid://gjs7okseg6ho" path="res://addons/proto_controller/proto_controller.gd" id="1_ucva2"]
+[ext_resource type="Script" uid="uid://ceoh2jfc42lcr" path="res://addons/proto_controller/components/weapon_system.gd" id="2_6dqce"]
+[ext_resource type="Shader" uid="uid://dmsq2nij7c07w" path="res://shaders/player/ps2_postprocess.gdshader" id="2_ps2shader"]
+[ext_resource type="Script" uid="uid://ckovq0oyvovg0" path="res://addons/proto_controller/components/crouch_slide_component.gd" id="3_0rk7u"]
+[ext_resource type="Script" uid="uid://cksv74116updf" path="res://addons/proto_controller/components/movement_component.gd" id="4_h60nn"]
+[ext_resource type="Script" uid="uid://cvfhga4u4wdov" path="res://addons/proto_controller/components/player_hud.gd" id="6_hud"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iof21"]
+albedo_color = Color(0.91806, 0.575202, 0.222449, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ucva2"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iof21"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ps2"]
+shader = ExtResource("2_ps2shader")
+shader_parameter/pixel_size = 3.0
+shader_parameter/enable_color_reduction = true
+shader_parameter/color_depth = 16.0
+shader_parameter/brightness_preservation = 0.8
+shader_parameter/enable_dithering = true
+shader_parameter/dither_strength = 0.3
+shader_parameter/enable_chromatic_aberration = false
+shader_parameter/aberration_strength = 0.002
+shader_parameter/enable_scanlines = false
+shader_parameter/scanline_intensity = 0.15
+shader_parameter/scanline_count = 240.0
+shader_parameter/enable_vignette = false
+shader_parameter/vignette_strength = 0.4
+
+[node name="ProtoController" type="CharacterBody3D" groups=["player"]]
+script = ExtResource("1_ucva2")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+material_override = SubResource("StandardMaterial3D_iof21")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_ucva2")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_iof21")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+
+[node name="WeaponSystem" type="Node3D" parent="Head"]
+script = ExtResource("2_6dqce")
+
+[node name="CrouchComponent" type="Node" parent="."]
+script = ExtResource("3_0rk7u")
+
+[node name="MovementComponent" type="Node" parent="."]
+script = ExtResource("4_h60nn")
+
+[node name="PostProcessLayer" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="PS2Effect" type="ColorRect" parent="PostProcessLayer"]
+material = SubResource("ShaderMaterial_ps2")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PlayerHUD" type="CanvasLayer" parent="."]
+layer = 10
+script = ExtResource("6_hud")

@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://player_hud_scene"]
+
+[ext_resource type="Script" path="res://addons/proto_controller/components/player_hud.gd" id="1_hud"]
+
+[node name="PlayerHUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud")
+bar_width = 300.0
+bar_height = 25.0
+bar_margin = Vector2(20, 20)
+background_color = Color(0.2, 0.2, 0.2, 0.8)
+health_color = Color(0.8, 0.2, 0.2, 1)
+health_low_color = Color(1, 0.3, 0.1, 1)
+border_color = Color(0.9, 0.9, 0.9, 1)
+low_health_threshold = 0.3

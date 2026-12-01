@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://cgwp35xo5xg56"]
+
+[ext_resource type="PackedScene" uid="uid://ds4opgscrtsj0" path="res://models/props/Boss_platform.glb" id="1_2g171"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_piuqv"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tv0im"]
+radius = 0.14208984
+height = 0.9055786
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ynsel"]
+height = 0.20526123
+radius = 0.6245117
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Boss_platform" parent="." instance=ExtResource("1_2g171")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Boss_platform"]
+physics_material_override = SubResource("PhysicsMaterial_piuqv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boss_platform/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6036378, 0.14662972)
+shape = SubResource("CapsuleShape3D_tv0im")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Boss_platform/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0398772, 0)
+shape = SubResource("CylinderShape3D_ynsel")

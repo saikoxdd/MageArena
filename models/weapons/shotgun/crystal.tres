@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" load_steps=5 format=3 uid="uid://553b2b4ti3v6"]
+
+[ext_resource type="Texture2D" uid="uid://deilqlkxtcc2g" path="res://models/weapons/shotgun/crystal_Base_color.png" id="1_j1bv7"]
+[ext_resource type="Texture2D" uid="uid://b5vn8bpgehqmd" path="res://models/weapons/shotgun/crystal_Metallic.png" id="3_x24wl"]
+[ext_resource type="Texture2D" uid="uid://bnsk7anc0c2ur" path="res://models/weapons/shotgun/crystal_Normal_OpenGL.png" id="4_80fkt"]
+[ext_resource type="Texture2D" uid="uid://br5elrswijkxo" path="res://models/weapons/shotgun/crystal_Roughness.png" id="5_qf4be"]
+
+[resource]
+albedo_texture = ExtResource("1_j1bv7")
+metallic = 1.0
+metallic_texture = ExtResource("3_x24wl")
+roughness_texture = ExtResource("5_qf4be")
+normal_enabled = true
+normal_texture = ExtResource("4_80fkt")
+bent_normal_enabled = true

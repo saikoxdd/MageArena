@@ -1,0 +1,12 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+/.vscode
+/godot
+.claude/settings.local.json
+addons/godot-flexbox/bin/windows/~godot-flexbox.windows.template_release.double.x86_64.dll
+
+# Local metadata and export output
+.DS_Store
+*.tmp
+/build/

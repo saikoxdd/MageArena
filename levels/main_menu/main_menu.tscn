@@ -1,0 +1,167 @@
+[gd_scene load_steps=11 format=3 uid="uid://c5uooqim573up"]
+
+[ext_resource type="Script" uid="uid://dq873pxrwljr2" path="res://levels/main_menu/main_menu.gd" id="1_06t4h"]
+[ext_resource type="Texture2D" uid="uid://su8rjkdx3drw" path="res://assets/images/background.png" id="2_8qtwp"]
+[ext_resource type="Script" uid="uid://cpxxhy315igel" path="res://addons/godot-flexbox/flex_container.gd" id="2_nlkkf"]
+[ext_resource type="Script" uid="uid://dxjiw6af18jmg" path="res://levels/main_menu/button_manager.gd" id="4_0o4t1"]
+[ext_resource type="Texture2D" uid="uid://2uh36a3ps7qu" path="res://assets/images/start_button.png" id="5_8qtwp"]
+[ext_resource type="Texture2D" uid="uid://coh4dmoc5mcb1" path="res://assets/images/character_button.png" id="5_dy7ct"]
+[ext_resource type="Texture2D" uid="uid://bmmcjj2v6ouo" path="res://assets/images/options_button.png" id="6_0o4t1"]
+[ext_resource type="Texture2D" uid="uid://bv0k0314fagp0" path="res://assets/images/quit_button.png" id="7_0k4wn"]
+[ext_resource type="Texture2D" uid="uid://3nhap7aph4dy" path="res://assets/images/character_main_menu.png" id="8_j5v2v"]
+[ext_resource type="Texture2D" uid="uid://cmcuktaonk0hr" path="res://assets/images/button_highlight.png" id="9_highlight"]
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1_06t4h")
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("2_8qtwp")
+expand_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 648.0
+offset_bottom = 648.0
+texture = ExtResource("8_j5v2v")
+expand_mode = 1
+
+[node name="Button_Manager" type="Control" parent="."]
+top_level = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_0o4t1")
+
+[node name="FlexContainer" type="Container" parent="Button_Manager"]
+layout_mode = 0
+offset_left = 576.0
+offset_right = 1152.0
+offset_bottom = 648.0
+script = ExtResource("2_nlkkf")
+flex_wrap = 1
+justify_content = 1
+align_content = 2
+metadata/_custom_type_script = "uid://cpxxhy315igel"
+
+[node name="StartButton" type="TextureButton" parent="Button_Manager/FlexContainer"]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 2
+texture_normal = ExtResource("5_8qtwp")
+ignore_texture_size = true
+stretch_mode = 4
+metadata/flex_metas = {
+&"basis": 250.0,
+&"grow": 0.0
+}
+
+[node name="Highlight" type="TextureRect" parent="Button_Manager/FlexContainer/StartButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -105.0
+offset_top = -105.0
+offset_right = 105.0
+offset_bottom = 105.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_highlight")
+expand_mode = 1
+
+[node name="CharacterButton" type="TextureButton" parent="Button_Manager/FlexContainer"]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 2
+texture_normal = ExtResource("5_dy7ct")
+ignore_texture_size = true
+stretch_mode = 4
+metadata/flex_metas = {
+&"basis": 250.0,
+&"grow": 0.0
+}
+
+[node name="Highlight" type="TextureRect" parent="Button_Manager/FlexContainer/CharacterButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -105.0
+offset_top = -105.0
+offset_right = 105.0
+offset_bottom = 105.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_highlight")
+expand_mode = 1
+
+[node name="OptionsButton" type="TextureButton" parent="Button_Manager/FlexContainer"]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 2
+texture_normal = ExtResource("6_0o4t1")
+ignore_texture_size = true
+stretch_mode = 4
+metadata/flex_metas = {
+&"basis": 250.0,
+&"grow": 0.0
+}
+
+[node name="Highlight" type="TextureRect" parent="Button_Manager/FlexContainer/OptionsButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -105.0
+offset_top = -105.0
+offset_right = 105.0
+offset_bottom = 105.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_highlight")
+expand_mode = 1
+
+[node name="QuitButton" type="TextureButton" parent="Button_Manager/FlexContainer"]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 2
+texture_normal = ExtResource("7_0k4wn")
+ignore_texture_size = true
+stretch_mode = 4
+metadata/flex_metas = {
+&"basis": 250.0,
+&"grow": 0.0
+}
+
+[node name="Highlight" type="TextureRect" parent="Button_Manager/FlexContainer/QuitButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -105.0
+offset_top = -105.0
+offset_right = 105.0
+offset_bottom = 105.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_highlight")
+expand_mode = 1
+
+[connection signal="mouse_entered" from="Button_Manager/FlexContainer/StartButton" to="." method="_on_mouse_entered"]
+[connection signal="pressed" from="Button_Manager/FlexContainer/StartButton" to="." method="_on_start_pressed"]
+[connection signal="mouse_entered" from="Button_Manager/FlexContainer/CharacterButton" to="." method="_on_mouse_entered"]
+[connection signal="pressed" from="Button_Manager/FlexContainer/CharacterButton" to="." method="_on_character_pressed"]
+[connection signal="pressed" from="Button_Manager/FlexContainer/OptionsButton" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="Button_Manager/FlexContainer/QuitButton" to="." method="_on_quit_pressed"]

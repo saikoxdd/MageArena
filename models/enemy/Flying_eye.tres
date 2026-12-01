@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://tqb3sxn70y8h"]
+
+[ext_resource type="Texture2D" uid="uid://ddnu85ymn14vc" path="res://models/enemy/Flying_eye_0.jpg" id="1_d1s7j"]
+
+[resource]
+albedo_texture = ExtResource("1_d1s7j")

@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://cbl68pt8uil4o"]
+
+[ext_resource type="PackedScene" uid="uid://dupy1w6u55o8h" path="res://models/building/floor_wood.glb" id="1_i0wpl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ouc7c"]
+size = Vector3(4, 0.1, 4)
+
+[node name="Floor_wood" type="StaticBody3D"]
+
+[node name="floor_wood" parent="." instance=ExtResource("1_i0wpl")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor_wood"]
+shape = SubResource("BoxShape3D_ouc7c")

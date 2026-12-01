@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" uid="uid://x43i7mgprh1c" path="res://shaders/enemies/blood_explosion.gdshader" id="1"]
+
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/explosion_time = 0.0
+shader_parameter/max_radius = 4.0
+shader_parameter/duration = 2.0
+shader_parameter/fresh_blood = Color(0.8, 0.05, 0.05, 1)
+shader_parameter/dark_blood = Color(0.4, 0.02, 0.02, 1)
+shader_parameter/splatter_color = Color(0.6, 0.03, 0.03, 1)
+shader_parameter/mist_color = Color(0.5, 0.1, 0.1, 0.3)
+shader_parameter/splatter_intensity = 1.0
+shader_parameter/viscosity = 1.5
+shader_parameter/detail_scale = 18.0
+shader_parameter/drip_scale = 1.0

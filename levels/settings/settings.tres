@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://dim61bnpcpfke"]
+
+[ext_resource type="FontFile" uid="uid://q10r7v3ijxog" path="res://assets/fonts/OCR-A.ttf" id="1_on7dh"]
+
+[resource]
+font = ExtResource("1_on7dh")
+font_size = 20
+outline_size = 15
+outline_color = Color(0, 0, 0, 1)

@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://bi1hrcjtfm0iw"]
+
+[ext_resource type="PackedScene" uid="uid://hfbgxjmie7y8" path="res://addons/kaykit_dungeon_remastered/Assets/gltf/pillar.gltf.glb" id="1_k4ttl"]
+[ext_resource type="PackedScene" uid="uid://dyx74x66hbkod" path="res://scenes/TorchMounted.tscn" id="2_xxhje"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_k4ttl"]
+
+[node name="PillarWTorch" type="StaticBody3D"]
+
+[node name="pillar_gltf" parent="." instance=ExtResource("1_k4ttl")]
+
+[node name="TorchMounted" parent="." instance=ExtResource("2_xxhje")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.49999997, 2.2, -2.2351742e-08)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.6500001, 0, 0, 0, 2.0900002, 0, 0, 0, 1.6, 0, 2, 0)
+shape = SubResource("CylinderShape3D_k4ttl")

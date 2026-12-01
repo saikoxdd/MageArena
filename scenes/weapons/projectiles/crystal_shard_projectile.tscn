@@ -1,0 +1,63 @@
+[gd_scene load_steps=10 format=3 uid="uid://wve67c7iv4vu"]
+
+[ext_resource type="Script" uid="uid://cr4c8y0clgbg6" path="res://scenes/weapons/projectile.gd" id="1_crystal"]
+[ext_resource type="Shader" uid="uid://bpj4eb38vyanm" path="res://shaders/projectiles/crystal_shard_projectile.gdshader" id="2_crystal"]
+[ext_resource type="Shader" uid="uid://ccf0dfw5lqtt7" path="res://shaders/projectiles/crystal_rune_trail.gdshader" id="3_trail"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_crystal"]
+radius = 0.08
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_crystal"]
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_crystal"]
+render_priority = 0
+shader = ExtResource("2_crystal")
+shader_parameter/core_color = Color(1, 0.1, 0.2, 1)
+shader_parameter/edge_color = Color(0.5, 0.05, 0.15, 1)
+shader_parameter/energy_color = Color(1, 0.3, 0.4, 1)
+shader_parameter/glow_intensity = 18.0
+shader_parameter/rotation_speed = 3.0
+shader_parameter/energy_flow_speed = 2.0
+shader_parameter/crystal_facets = 6.0
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_trail"]
+direction = Vector3(0, 0, 1)
+spread = 8.0
+initial_velocity_min = 0.3
+initial_velocity_max = 0.8
+gravity = Vector3(0, 0, 0)
+scale_min = 0.2
+scale_max = 0.35
+color = Color(1, 0.2, 0.3, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_trail"]
+render_priority = 0
+shader = ExtResource("3_trail")
+
+[sub_resource type="QuadMesh" id="QuadMesh_trail"]
+material = SubResource("ShaderMaterial_trail")
+size = Vector2(0.25, 0.25)
+
+[node name="CrystalShard" type="Area3D"]
+collision_layer = 2
+script = ExtResource("1_crystal")
+auto_setup_mesh = false
+auto_setup_trail = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_crystal")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_crystal")
+surface_material_override/0 = SubResource("ShaderMaterial_crystal")
+
+[node name="Trail" type="GPUParticles3D" parent="."]
+amount = 40
+lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_trail")
+draw_pass_1 = SubResource("QuadMesh_trail")

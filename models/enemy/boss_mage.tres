@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://b8lv3nxb23o37"]
+
+[ext_resource type="Texture2D" uid="uid://b60o78tlfiwp3" path="res://models/enemy/boss_mage_Image_0.jpg" id="1_dw6gf"]
+
+[resource]
+albedo_texture = ExtResource("1_dw6gf")

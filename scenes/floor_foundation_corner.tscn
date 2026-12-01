@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://b725cimy8iqic"]
+
+[ext_resource type="PackedScene" uid="uid://ct2i14xs1urqn" path="res://addons/kaykit_dungeon_remastered/Assets/gltf/floor_foundation_corner.gltf.glb" id="1_bubgx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r8s20"]
+
+[node name="FloorFoundationCorner" type="StaticBody3D"]
+
+[node name="floor_foundation_corner_gltf" parent="." instance=ExtResource("1_bubgx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(2.3, 0, 0, 0, 2.3, 0, 0, 0, 2.3, 0, 1, 1)
+shape = SubResource("BoxShape3D_r8s20")

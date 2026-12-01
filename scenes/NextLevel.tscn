@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://dxapn38ysdxgt"]
+
+[ext_resource type="Script" uid="uid://dko8fusv0kg0u" path="res://scenes/NextLevel.gd" id="1_nextlevel_script"]
+[ext_resource type="PackedScene" uid="uid://b2g1m4kmhbaje" path="res://addons/kaykit_dungeon_remastered/Assets/gltf/wall_doorway.glb" id="2_r0w7r"]
+
+[node name="NextLevel" type="Node3D"]
+script = ExtResource("1_nextlevel_script")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 1)
+light_color = Color(0.8, 0.3, 0.3, 1)
+light_energy = 0.5
+omni_range = 4.0
+
+[node name="wall_doorway2" parent="." instance=ExtResource("2_r0w7r")]

@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3 uid="uid://hatch_001"]
+
+[ext_resource type="Script" path="res://scenes/level_objects/hatch.gd" id="1_hatch"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_hatch_lid"]
+size = Vector3(4, 0.3, 4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hatch"]
+albedo_color = Color(0.3, 0.3, 0.3, 1)
+metallic = 0.8
+roughness = 0.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_marker"]
+top_radius = 3.0
+bottom_radius = 3.0
+height = 0.1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_danger"]
+radius = 3.0
+height = 5.0
+
+[node name="Hatch" type="Node3D" groups=["hatch"]]
+script = ExtResource("1_hatch")
+
+[node name="HatchLid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_hatch_lid")
+surface_material_override/0 = SubResource("StandardMaterial3D_hatch")
+
+[node name="DangerMarker" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+visible = false
+mesh = SubResource("CylinderMesh_marker")
+
+[node name="DangerZone" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DangerZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+shape = SubResource("CylinderShape3D_danger")
+
+[node name="VFXRoot" type="Node3D" parent="."]

@@ -1,0 +1,95 @@
+[gd_scene load_steps=13 format=3 uid="uid://c8xk5min7glw5"]
+
+[ext_resource type="Script" uid="uid://bsqg040bgffei" path="res://scenes/enemies/flying_enemy_ai.gd" id="1_flying"]
+[ext_resource type="PackedScene" uid="uid://bkq8v7n2m4pxe" path="res://scenes/enemies/projectiles/enemy_projectiles.tscn" id="2_irbqc"]
+[ext_resource type="PackedScene" uid="uid://hvur6a03cgnw" path="res://models/enemy/Flying_eye.glb" id="3_model"]
+[ext_resource type="Shader" uid="uid://crql63gy2eg4b" path="res://shaders/enemies/flying_eye/fire_flash.gdshader" id="4_shader"]
+[ext_resource type="Shader" uid="uid://bti6jt6b1s8hj" path="res://shaders/enemies/flying_eye/kamikaze_explosion.gdshader" id="5_explosion_shader"]
+[ext_resource type="PackedScene" path="res://scenes/effects/kamikaze_explosion_effect.tscn" id="6_explosion_effect"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_collider"]
+radius = 0.6
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hitbox"]
+radius = 0.7
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_muzzle"]
+render_priority = 0
+shader = ExtResource("4_shader")
+shader_parameter/fire_color = Color(1, 0.4, 0.1, 1)
+shader_parameter/core_color = Color(1, 0.9, 0.6, 1)
+shader_parameter/intensity = 3.0
+shader_parameter/flash_speed = 12.0
+shader_parameter/distortion_strength = 0.4
+
+[sub_resource type="QuadMesh" id="QuadMesh_muzzle"]
+material = SubResource("ShaderMaterial_muzzle")
+size = Vector2(0.8, 0.8)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_explosion"]
+render_priority = 1
+shader = ExtResource("5_explosion_shader")
+shader_parameter/hot_core_color = Color(1, 1, 0.95, 1)
+shader_parameter/mid_flame_color = Color(1, 0.6, 0.1, 1)
+shader_parameter/outer_flame_color = Color(1, 0.2, 0, 1)
+shader_parameter/smoke_color = Color(0.3, 0.1, 0, 1)
+shader_parameter/intensity = 10.0
+shader_parameter/flame_height = 1.8
+shader_parameter/turbulence_strength = 1.4
+shader_parameter/flicker_speed = 10.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_explosion"]
+material = SubResource("ShaderMaterial_explosion")
+radius = 2.0
+height = 4.5
+radial_segments = 32
+rings = 16
+
+[node name="FlyingEnemy" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_flying")
+projectile_scene = ExtResource("2_irbqc")
+explosion_effect_scene = ExtResource("6_explosion_effect")
+
+[node name="Flying_eye" parent="." instance=ExtResource("3_model")]
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_collider")
+
+[node name="HitboxArea" type="Area3D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxArea"]
+shape = SubResource("SphereShape3D_hitbox")
+
+[node name="HealthLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+visible = false
+text = "100/100"
+font_size = 48
+
+[node name="MuzzleFlash" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2)
+visible = false
+
+[node name="FlashQuad" type="MeshInstance3D" parent="MuzzleFlash"]
+gi_mode = 0
+mesh = SubResource("QuadMesh_muzzle")
+skeleton = NodePath("../..")
+
+[node name="FlashLight" type="OmniLight3D" parent="MuzzleFlash"]
+light_color = Color(1, 0.6, 0.2, 1)
+light_energy = 3.0
+
+[node name="KamikazeExplosion" type="MeshInstance3D" parent="."]
+visible = false
+gi_mode = 0
+mesh = SubResource("SphereMesh_explosion")
+
+[node name="ExplosionLight" type="OmniLight3D" parent="KamikazeExplosion"]
+light_color = Color(1, 0.4, 0.1, 1)
+light_energy = 6.0
+omni_range = 12.0
+
+[connection signal="area_entered" from="HitboxArea" to="." method="_on_hitbox_entered"]

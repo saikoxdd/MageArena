@@ -1,0 +1,66 @@
+[gd_scene load_steps=10 format=3 uid="uid://bkq8v7n2m4pxe"]
+
+[ext_resource type="Script" uid="uid://cr4c8y0clgbg6" path="res://scenes/weapons/projectile.gd" id="1_enemy"]
+[ext_resource type="Shader" uid="uid://cmx3vfg3g4us3" path="res://shaders/projectiles/enemy_projectiles.gdshader" id="2_enemy"]
+[ext_resource type="Shader" uid="uid://b12ignqs6nwg7" path="res://shaders/projectiles/enemy_trail.gdshader" id="3_enemy_trail"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_enemy"]
+radius = 0.08
+
+[sub_resource type="SphereMesh" id="SphereMesh_enemy"]
+radius = 0.25
+height = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_enemy"]
+render_priority = 0
+shader = ExtResource("2_enemy")
+shader_parameter/core_color = Color(0.2, 0.1, 0.6, 1)
+shader_parameter/edge_color = Color(0.5, 0.2, 0.8, 1)
+shader_parameter/energy_color = Color(0.7, 0.3, 1, 1)
+shader_parameter/glow_intensity = 12.0
+shader_parameter/pulse_speed = 8.0
+shader_parameter/energy_flow_speed = 3.0
+shader_parameter/distortion_strength = 0.3
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_enemy_trail"]
+direction = Vector3(0, 0, 1)
+spread = 5.0
+initial_velocity_min = 0.4
+initial_velocity_max = 0.9
+gravity = Vector3(0, 0, 0)
+scale_min = 0.12
+scale_max = 0.2
+color = Color(0.5, 0.2, 0.8, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_enemy_trail"]
+render_priority = 0
+shader = ExtResource("3_enemy_trail")
+shader_parameter/start_color = Color(0.5, 0.2, 0.8, 1)
+shader_parameter/end_color = Color(0.2, 0.05, 0.3, 0)
+shader_parameter/glow_intensity = 10.0
+shader_parameter/scale_curve = 0.3
+shader_parameter/wisp_scale = 3.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_enemy_trail"]
+material = SubResource("ShaderMaterial_enemy_trail")
+size = Vector2(0.18, 0.18)
+
+[node name="EnemyProjectile" type="Area3D"]
+collision_layer = 2
+script = ExtResource("1_enemy")
+auto_setup_mesh = false
+auto_setup_trail = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_enemy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("SphereMesh_enemy")
+surface_material_override/0 = SubResource("ShaderMaterial_enemy")
+
+[node name="Trail" type="GPUParticles3D" parent="."]
+amount = 25
+lifetime = 0.45
+process_material = SubResource("ParticleProcessMaterial_enemy_trail")
+draw_pass_1 = SubResource("QuadMesh_enemy_trail")

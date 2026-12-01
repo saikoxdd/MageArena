@@ -1,0 +1,95 @@
+[gd_scene load_steps=26 format=3 uid="uid://d3bbecxs88bh7"]
+
+[ext_resource type="Script" uid="uid://dlogsim381s20" path="res://scenes/enemies/boss_ai.gd" id="1_boss"]
+[ext_resource type="Script" uid="uid://nxdbijjybcj1" path="res://scenes/enemies/boss_vfx.gd" id="2_vfx"]
+[ext_resource type="PackedScene" uid="uid://lk2c62ej2rci" path="res://models/enemy/boss_mage.glb" id="3_model"]
+[ext_resource type="Shader" uid="uid://t0ygm2f0lfpb" path="res://shaders/enemies/boss/boss_laser.gdshader" id="4_laser"]
+[ext_resource type="Shader" uid="uid://subr0p4bk4p5" path="res://shaders/enemies/boss/boss_laser_charge.gdshader" id="5_charge"]
+[ext_resource type="Shader" uid="uid://pk0yelfsrq30" path="res://shaders/enemies/boss/boss_tracking_laser.gdshader" id="6_tracking"]
+[ext_resource type="Shader" uid="uid://yl8uql634234" path="res://shaders/enemies/boss/boss_ground_spell.gdshader" id="7_spell"]
+[ext_resource type="Shader" uid="uid://bbb10w3rp2ft2" path="res://shaders/enemies/boss/boss_explosion.gdshader" id="8_explosion"]
+[ext_resource type="Shader" uid="uid://n0qeeq1fonu6" path="res://shaders/enemies/boss/boss_sweeper.gdshader" id="9_sweeper"]
+[ext_resource type="Shader" uid="uid://rxsepl746ali" path="res://shaders/enemies/boss/boss_spell_circle.gdshader" id="10_circle"]
+[ext_resource type="Shader" uid="uid://ccx4e6n2wr5fy" path="res://shaders/enemies/boss/boss_aura.gdshader" id="11_aura"]
+[ext_resource type="Shader" uid="uid://oavvwcsu4ku3" path="res://shaders/enemies/boss/boss_impact.gdshader" id="12_impact"]
+[ext_resource type="Shader" uid="uid://dmirquu6d37ps" path="res://shaders/enemies/boss/boss_rotating_sweep.gdshader" id="13_rotating_sweep"]
+[ext_resource type="Script" uid="uid://sec5bb4qofju" path="res://scenes/enemies/boss_sfx.gd" id="14_sfx"]
+[ext_resource type="AudioStream" uid="uid://pgd7k4175p4v" path="res://assets/sounds/boss/AuraHit.wav" id="15_aura_hit"]
+[ext_resource type="AudioStream" uid="uid://d2hys22hlggcq" path="res://assets/sounds/boss/LaserBeam.wav" id="16_laser"]
+[ext_resource type="AudioStream" uid="uid://uqfltbcqeks4" path="res://assets/sounds/boss/Circle1.wav" id="17_circle1"]
+[ext_resource type="AudioStream" uid="uid://bqfuyeagtu6le" path="res://assets/sounds/boss/Circle2.wav" id="18_circle2"]
+[ext_resource type="AudioStream" uid="uid://cpfud5d6siip" path="res://assets/sounds/boss/Circle3.wav" id="19_circle3"]
+[ext_resource type="AudioStream" uid="uid://d4bmtkttgayay" path="res://assets/sounds/boss/CircleExplosion.wav" id="20_explosion"]
+[ext_resource type="AudioStream" uid="uid://b3ies7ois8wm5" path="res://assets/sounds/boss/LaserSweepRotatin.wav" id="21_rotating"]
+[ext_resource type="AudioStream" uid="uid://btnk0f3y2vkb8" path="res://assets/sounds/boss/Sweep.wav" id="22_sweep"]
+[ext_resource type="AudioStream" uid="uid://pdwor0wnqyrs" path="res://assets/sounds/boss/PhaseChange.wav" id="23_phase"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_boss"]
+height = 4.767334
+radius = 1.0800781
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hitbox"]
+height = 4.7884765
+radius = 1.0908203
+
+[node name="Boss" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_boss")
+
+[node name="DebugVisualizer" type="Node3D" parent="."]
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.28479, 0)
+shape = SubResource("CylinderShape3D_boss")
+
+[node name="HitboxArea" type="Area3D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2942383, 0)
+shape = SubResource("CylinderShape3D_hitbox")
+
+[node name="HealthLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 0)
+text = "1000/1000"
+font_size = 64
+outline_size = 8
+
+[node name="AttackOrigin" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+
+[node name="VFXRoot" type="Node3D" parent="."]
+script = ExtResource("2_vfx")
+laser_shader = ExtResource("4_laser")
+laser_charge_shader = ExtResource("5_charge")
+tracking_laser_shader = ExtResource("6_tracking")
+ground_spell_shader = ExtResource("7_spell")
+explosion_shader = ExtResource("8_explosion")
+sweeper_shader = ExtResource("9_sweeper")
+spell_circle_shader = ExtResource("10_circle")
+boss_aura_shader = ExtResource("11_aura")
+impact_shader = ExtResource("12_impact")
+rotating_sweep_shader = ExtResource("13_rotating_sweep")
+
+[node name="SFXRoot" type="Node3D" parent="."]
+script = ExtResource("14_sfx")
+aura_hit_sound = ExtResource("15_aura_hit")
+laser_beam_sound = ExtResource("16_laser")
+circle_spawn_sounds = Array[AudioStream]([ExtResource("17_circle1"), ExtResource("18_circle2"), ExtResource("19_circle3")])
+circle_explosion_sound = ExtResource("20_explosion")
+rotating_sweep_sound = ExtResource("21_rotating")
+sweep_sound = ExtResource("22_sweep")
+phase_change_sound = ExtResource("23_phase")
+aura_hit_volume = -5.0
+laser_beam_volume = 1.0
+laser_charge_volume = 0.0
+circle_spawn_volume = 4.0
+circle_explosion_volume = 2.0
+rotating_sweep_volume = 0.0
+sweep_line_volume = 0.0
+
+[node name="boss_mage" parent="." instance=ExtResource("3_model")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 1.9619251, 0)
+
+[connection signal="area_entered" from="HitboxArea" to="." method="_on_hitbox_entered"]

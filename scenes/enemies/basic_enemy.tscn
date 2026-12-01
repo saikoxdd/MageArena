@@ -1,0 +1,106 @@
+[gd_scene load_steps=15 format=3 uid="uid://rc55min7glw4"]
+
+[ext_resource type="Script" uid="uid://baek0dnx5bfor" path="res://scenes/enemies/basic_enemy_ai.gd" id="1_7jpia"]
+[ext_resource type="PackedScene" uid="uid://bkq8v7n2m4pxe" path="res://scenes/enemies/projectiles/enemy_projectiles.tscn" id="2_wsh5r"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_death_effect.tscn" id="3_death"]
+[ext_resource type="PackedScene" uid="uid://dkmjjt3m5guqk" path="res://models/enemy/mage_default.glb" id="3_ibjif"]
+[ext_resource type="Animation" uid="uid://bhayp2nfep8ah" path="res://models/enemy/mage_default_attack.res" id="4_wsh5r"]
+[ext_resource type="Animation" uid="uid://byapoyk2vrea0" path="res://models/enemy/mage_default_walking.res" id="5_3ld4s"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_q2vjv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7jpia"]
+size = Vector3(1, 1.7382126, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rnjm3"]
+size = Vector3(2.131958, 1.7397461, 3.876831)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7jpia"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_561d3"]
+
+[sub_resource type="Animation" id="Animation_wsh5r"]
+length = 0.001
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Armature/Skeleton3D:mixamorig_Hips")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3ld4s"]
+_data = {
+&"RESET": SubResource("Animation_wsh5r")
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y18r1"]
+_data = {
+&"mage_default_attack": ExtResource("4_wsh5r"),
+&"mage_default_walking": ExtResource("5_3ld4s")
+}
+
+[node name="CharacterBody3d" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_7jpia")
+projectile_scene = ExtResource("2_wsh5r")
+death_effect_scene = ExtResource("3_death")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12965167, 0)
+shape = SubResource("CapsuleShape3D_q2vjv")
+
+[node name="NavAgent" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.5
+
+[node name="HitboxArea" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2091155, 0)
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxArea"]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, -0.23100433, 0)
+rotation_order = 0
+shape = SubResource("BoxShape3D_7jpia")
+
+[node name="DetectionArea" type="Area3D" parent="."]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0, 0.39327574, -1.1539651)
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.4665923)
+shape = SubResource("BoxShape3D_rnjm3")
+debug_color = Color(1, 0.49309945, 0.49669838, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DetectionArea"]
+transform = Transform3D(2.0803387, 0, 0, 0, 0.22859848, -0.03238335, 0, 0.0020069173, 3.688635, 0, -0.7256762, 2.5340135)
+visible = false
+transparency = 0.7
+mesh = SubResource("BoxMesh_7jpia")
+
+[node name="AttackArea" type="Area3D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea"]
+shape = SubResource("SphereShape3D_561d3")
+
+[node name="HealthLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3201265, 0)
+visible = false
+text = "100/100"
+font_size = 48
+
+[node name="mage_default" parent="." instance=ExtResource("3_ibjif")]
+transform = Transform3D(0.96105456, 0, 0.27635872, 0, 1, 0, -0.27635872, 0, 0.96105456, -0.07868993, -0.1722883, 0)
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="mage_default"]
+root_motion_track = NodePath("Armature/Skeleton3D:mixamorig_Hips")
+libraries = {
+&"": SubResource("AnimationLibrary_3ld4s"),
+&"mage default": SubResource("AnimationLibrary_y18r1")
+}
+
+[connection signal="area_entered" from="HitboxArea" to="." method="_on_hitbox_entered"]
+[connection signal="body_entered" from="DetectionArea" to="." method="on_detected_enter"]
+[connection signal="body_exited" from="DetectionArea" to="." method="on_detected_exit"]
