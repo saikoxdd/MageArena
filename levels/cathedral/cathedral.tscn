@@ -1489,7 +1489,7 @@ transform = Transform3D(0.62691665, 0, 0.77908635, 0, 1, 0, -0.77908635, 0, 0.62
 [node name="CharacterBody3d2" parent="." instance=ExtResource("41_0p32q")]
 transform = Transform3D(0.67432815, 0, -0.7384318, 0, 1, 0, 0.7384318, 0, 0.67432815, 1.3937879, 1.4442501, -5.566656)
 
-[node name="RigidBody3D" parent="." instance=ExtResource("42_0p32q")]
+[node name="RigidBody3D" parent="." groups=["guide_shotgun"] instance=ExtResource("42_0p32q")]
 transform = Transform3D(-3.2666012e-08, 0.74731135, 0.66447425, -1, -4.371139e-08, 0, 2.904509e-08, -0.66447425, 0.74731135, 10.047021, 0.23767471, 16.692133)
 
 [node name="ProtoController" parent="." instance=ExtResource("43_14iht")]
@@ -1510,7 +1510,7 @@ transform = Transform3D(3.743113, 0, 0, 0, 0.11824867, 0, 0, 0, 10.14676, 5.8959
 [node name="ColliderCube2" parent="." instance=ExtResource("41_iqbdg")]
 transform = Transform3D(-1.6361665e-07, 0, -7.0551248, 0, 0.11824866, 0, 3.7431128, 0, -3.083893e-07, 31.837154, 11.764699, -11.795099)
 
-[node name="Key" parent="." instance=ExtResource("45_4vo2f")]
+[node name="Key" parent="." groups=["guide_key"] instance=ExtResource("45_4vo2f")]
 transform = Transform3D(-0.82603925, 0, -0.5636126, 0, 1, 0, 0.5636126, 0, -0.82603925, 14.108924, 1.0902562, 1.6031096)
 
 [node name="bed_decorated_gltf" parent="." instance=ExtResource("49_l3o1t")]
@@ -1607,7 +1607,7 @@ transform = Transform3D(-7.430936e-09, 1.4, 0, -0.16999999, -6.119594e-08, 0, 0,
 [node name="ColliderCube12" parent="." instance=ExtResource("41_iqbdg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.63994, -1.4135808, 3.9968014)
 
-[node name="NextLevel" parent="." instance=ExtResource("57_l3o1t")]
+[node name="NextLevel" parent="." groups=["guide_exit"] instance=ExtResource("57_l3o1t")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 46.675, 3.91792, -11.694996)
 
 [node name="ColliderCube13" parent="." instance=ExtResource("41_iqbdg")]
