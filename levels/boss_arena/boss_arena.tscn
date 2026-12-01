@@ -309,7 +309,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -23)
 [node name="floor_tile_large_gltf88" parent="Floor" instance=ExtResource("2_tgaap")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -23)
 
-[node name="Boss" parent="Floor" instance=ExtResource("3_tgaap")]
+[node name="Boss" parent="Floor" groups=["guide_boss"] instance=ExtResource("3_tgaap")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, -1)
 
 [node name="TorchMounted" parent="Floor" instance=ExtResource("5_0t0k7")]
@@ -1023,7 +1023,7 @@ transform = Transform3D(-1.395, 0, -1.509958e-07, 0, 1, 0, 2.1063914e-07, 0, -1,
 [node name="wall_doorway2" parent="." instance=ExtResource("10_51yik")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.4, 32.6)
 
-[node name="RigidBody3D" parent="." instance=ExtResource("11_62s5a")]
+[node name="RigidBody3D" parent="." groups=["guide_shotgun"] instance=ExtResource("11_62s5a")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0.86602545, 0.49999997, -3.7855173e-08, 0.49999997, -0.86602545, -2.1855692e-08, 8.0115, 0.50657785, 20.091095)
 
 [node name="ProtoController" parent="." instance=ExtResource("11_ym8n1")]

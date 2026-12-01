@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://b7h0rinlqk8rw"]
+[gd_scene load_steps=12 format=3 uid="uid://b7h0rinlqk8rw"]
 
 [ext_resource type="Script" uid="uid://gjs7okseg6ho" path="res://addons/proto_controller/proto_controller.gd" id="1_ucva2"]
 [ext_resource type="Script" uid="uid://ceoh2jfc42lcr" path="res://addons/proto_controller/components/weapon_system.gd" id="2_6dqce"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://ckovq0oyvovg0" path="res://addons/proto_controller/components/crouch_slide_component.gd" id="3_0rk7u"]
 [ext_resource type="Script" uid="uid://cksv74116updf" path="res://addons/proto_controller/components/movement_component.gd" id="4_h60nn"]
 [ext_resource type="Script" uid="uid://cvfhga4u4wdov" path="res://addons/proto_controller/components/player_hud.gd" id="6_hud"]
+[ext_resource type="Script" path="res://addons/proto_controller/components/objective_guide.gd" id="7_guide"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iof21"]
 albedo_color = Color(0.91806, 0.575202, 0.222449, 1)
@@ -76,3 +77,7 @@ mouse_filter = 2
 [node name="PlayerHUD" type="CanvasLayer" parent="."]
 layer = 10
 script = ExtResource("6_hud")
+
+[node name="ObjectiveGuide" type="CanvasLayer" parent="."]
+layer = 101
+script = ExtResource("7_guide")
